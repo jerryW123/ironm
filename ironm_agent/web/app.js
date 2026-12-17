@@ -6192,6 +6192,10 @@ function wallSheet() {
   openSheet("换背景", grid, h("label", { class: "btn ghost block" }, pick, icon("image", "sm"), "用自己的照片"), msg);
 }
 
+function projectLink(label, repo = "ironm") {
+  return h("a", { href: "https://github.com/thetahealth/" + repo, target: "_blank", rel: "noopener" }, label);
+}
+
 async function me(view) {
   const [mine, tr] = await Promise.all([profile().catch(() => null), api("/iron/api/training").catch(() => null)]);
   const row = (ic, name, sub, act) => {
@@ -6219,7 +6223,8 @@ async function me(view) {
       row("book", "隐私政策", "", "#privacy"),
       row("note", "用户协议", "", "#terms"),
       row("x", "注销账号", "删掉 IronM 里你的数据", deleteSheet)),
-    h("button", { class: "btn danger block", type: "button", onclick: signOut }, icon("logout", "sm"), "退出登录"));
+    h("button", { class: "btn danger block", type: "button", onclick: signOut }, icon("logout", "sm"), "退出登录"),
+    h("p", { class: "muted legal-line" }, "IronM 是开源项目，", projectLink("在 GitHub 上查看源码、提问题")));
 }
 
 
@@ -7449,7 +7454,8 @@ function loginView(view) {
   // 上半屏露出背景画，字标压在画上（§434，和 App 一样）
   view.append(h("div", { class: "lg" },
     h("div", { class: "lg-hero" }, h("h1", { class: "lg-name" }, h("img", { src: "/iron/word-v1.png", alt: "IronM", height: "36" })),
-      h("p", { class: "lg-say" }, "AI 健身助手，按你的情况排训练")),
+      h("p", { class: "lg-say" }, "AI 健身助手，按你的情况排训练"),
+      h("p", { class: "lg-say" }, "开源项目 · ", projectLink("GitHub"), " · 基于 ", projectLink("Mirobody", "mirobody"))),
     h("div", { class: "lg-sheet" }, tabs, form, foot)));
 }
 
